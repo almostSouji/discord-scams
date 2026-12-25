@@ -1,17 +1,17 @@
 id: 01K04CCVPRA719P170YZW3D28B
 name: crypto giveaway
 notes:
-  - A message (often just with images) showing faked news articles about crypto casino giveaways, early mints or similar as well as faked proof of receiving credit in a crypto wallet.
-  - Variants with different stories and influencers as well as different looks for the fake casino exist.
-  - New variants with `@everyone` pings and/or just the phrase `bro` exist. Image names are now somehwat random.
+  - A message, often consisting only of images, that promotes a fake crypto casino giveaway, early mint or similar. The images show faked news articles or celebrity posts and faked proof of a payout to a crypto wallet.
+  - The story, the influencer and the look of the fake casino differ between variants.
+  - Newer variants ping `@everyone` and/or only contain the word `bro`. Image names are now somewhat random.
 detection:
   - type: other
     explanation: "Optical Character Recognition: `cryptocurrency casino`, `reward received`, `receive usdt`"
   - type: other
-    explanation: Consider using perceptual hashing approaches. The images are not identical but very similar.
+    explanation: Consider perceptual hashing, as the images are very similar but not identical.
   - type: regex
     pattern: (?:(?:\d{1,3}|image|untitled)\.(?:jpg|png|jpeg|webp|gif)[\s\S]*){3,}
-    explanation: A variant of the scam uses the discord CDN to host the images. Some variations attach a random string to the message to bypass content duplicate detection.
+    explanation: Some variants link to images hosted on the Discord CDN. A random string may be added to the message to bypass duplicate detection.
     
 images:
   - path: ./images/crypto-casino-1.jpg

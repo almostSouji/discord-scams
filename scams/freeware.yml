@@ -1,0 +1,16 @@
+id: 01K0CBXYB0DK999W3B9BMT1W7K
+name: freeware
+detection:
+  - type: automod
+    pattern: tradingview premium
+    explanation: TradingView Premium is the most common target. Unless your community is about investing, blocking this should barely affect normal conversations.
+notes:
+  - A message offering a free version of paid software. It links to an external post (usually on Reddit) with a download and fake positive feedback. The download contains a [RAT](<https://en.wikipedia.org/wiki/Remote_desktop_software#RAT>) or info stealer.
+  - The offered software is usually related to crypto or trading.
+examples:
+  - 'TradingView Premium Full Free version (Windows + MacOs): https://www.reddit.com/r/---/comments/---/'
+images:
+  - path: ./images/freeware-1.png
+    alt: Screenshot of a reddit post offering a download for an allegedly free version of paid software
+  - path: ./images/freeware-2.png
+    alt: Screenshot of fake support and feedback comments on the reddit post, meant to make the download look legitimate

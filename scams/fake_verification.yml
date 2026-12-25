@@ -1,0 +1,11 @@
+id: 01MAQR3QCMQ82QR1HCMS6FAHFK
+name: fake verification
+notes:
+  - The victim is asked to verify through a fake bot or website, which copies a command to their clipboard and instructs them to paste it into the Windows run dialog (Win + R) or a terminal. Executing the command installs malware. This technique is known as ClickFix.
+  - Expired or deleted invites can be taken over by scammers as vanity links, so old invites on websites and social media may lead to a scam server.
+detection:
+  - type: regex
+    pattern: (?:win|windows|windows key) ?\+ ?r\b
+    explanation: No legitimate verification requires the run dialog. Expect false positives in tech support communities.
+  - type: other
+    explanation: Regularly check that invites to your community on websites and social media still lead to the correct server.

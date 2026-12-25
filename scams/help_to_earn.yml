@@ -1,0 +1,17 @@
+id: 01K0EERJADFE7P3454JD1TPDR9
+name: help to earn
+detection:
+  - type: regex
+    pattern: earn(?:ing)? \$\d?\d0k
+notes:
+  - Scammer promises to help the victim earn a lot of money quickly in exchange for a small share of the profit. The victim is usually asked to transfer money to an account the scammer can access. The scammer then withdraws the money and ghosts the victim.
+  - Victims are usually lured into direct messages on a more anonymous service like Telegram.
+examples:
+  - |-
+    I'll help the first 10 people interested on how to  start earning $100k or more within a week, but you will reimburse me 10% of your profits when you receive it. Note: only interested people should send a friend request or send me a dm! ask me (HOW) via Telegram username @---
+
+    Or The telegram link in my bio
+  - |-
+    I'll help anyone interested in how to earn $30k within 3 days and hours but you will reimburse me 10% of your dividend when you collect it. Note: only interested people should send a friend request
+  - |-
+    i will help ten people trade and earn $40k but i will take ten percent from your first profit use the telegram link in my bio let begin if interested by asking how

@@ -1,0 +1,11 @@
+id: 01MAQR3QESEPYK0JJV958A6HXT
+name: free nitro
+notes:
+  - A message promising free Discord Nitro. The link leads to a fake login page or a QR code. Scanning the code with the Discord app and confirming logs the scammer in to the victim's account, without needing a password or two-factor code.
+  - Compromised accounts are used to spread the scam to friends and servers.
+detection:
+  - type: regex
+    pattern: (?:free|claim|gift)\b.*\bnitro
+    explanation: Expect false positives when members talk about genuine gifts or giveaways.
+  - type: other
+    explanation: Genuine gift links use `discord.gift` or `discord.com/gifts`. Treat look-alike domains as malicious.

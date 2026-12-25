@@ -1,0 +1,8 @@
+id: 01MAQR3QA7BZGCFDRR4EAJ0GW7
+name: fake art buyer
+notes:
+  - Scammer pretends to be a client looking to commission an artist, then sends a faked payment email or fraudulent e-check. The victim is asked to pay a fee to "upgrade" their account to receive the money, or to refund an alleged overpayment.
+  - No money ever arrives. E-checks may show up as deposited at first and bounce later, after the victim has already sent the "refund".
+detection:
+  - type: other
+    explanation: This scam mostly happens in direct messages. Advise artists to verify payments by logging in to the payment service directly instead of trusting emails or screenshots.

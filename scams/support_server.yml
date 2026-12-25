@@ -4,9 +4,9 @@ examples:
   - |-
     ASK here Please 0P£N-A-TlCk£T\n\n> ><ht\n> tp\n> s\n> :////\\\\@@di\n> sco\n> rd.\n> gg/znEMJZZGN4>>
 notes:
-  - The advertised server usually features a support ticket bot and can be used for different followup scams (like crypto wallet draining, demanding payment, threats and account takeovers)
-  - ~~Link using html encoding which parses to an invite in the viewing client.~~
-  - While Discord keeps updating the parser to prevent these, scammers continuously find new combinations.
+  - A message telling users to open a support ticket in another server. That server usually has a ticket bot and is used for follow-up scams like draining crypto wallets, demanding payment, threats and account takeover.
+  - The invite is obfuscated to bypass filters, but still works in the Discord client. Early versions used URL encoding, which Discord no longer resolves.
+  - Discord keeps updating its parser to prevent this, but scammers continuously find new combinations.
 detection:
   - type: automod
     pattern: >-

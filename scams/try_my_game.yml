@@ -1,0 +1,10 @@
+id: 01MAQR3Q5720DZTN9AT4GHB9QE
+name: try my game
+notes:
+  - Victim is asked to try or playtest a game the sender (or a friend of theirs) allegedly made. The download contains an info stealer, which usually results in account takeover and stolen credentials or crypto wallets.
+  - The message often comes from the compromised account of a friend or community member, which makes it look trustworthy.
+  - Downloads may be password protected archives or hosted on convincing game websites.
+detection:
+  - type: regex
+    pattern: (?:try|test|play|playtest)(?:ing)? (?:out )?(?:(?:my|our) (?:\w+ )?game|(?:a|the|this) (?:\w+ )?game (?:i|we|my friend) (?:made|developed|created))
+    explanation: Most of these messages happen in direct messages, but some are posted in servers. Expect false positives in game development communities.

@@ -1,0 +1,14 @@
+id: 01K0BY134G66MZC3AWT34CQ3Y7
+name: accidental report
+notes:
+  - Someone claims to have accidentally reported the victim's account and tells them to contact a "staff member" to resolve it. The fake staff member then takes over the account, usually by convincing the victim to change its email address to one the scammer controls.
+  - In some variants, the scammer asks for payment to resolve the report instead.
+  - Scammers often send faked screenshots of reports, emails or staff certificates. The certificates use information from the LinkedIn profiles of real employees.
+  - Variants for Steam and other services exist, but are less common.
+images:
+  - path: ./images/accidental-report-1.png
+    alt: Screenshot showing a fake report update email and the initial attacker story of allegedly accidentally spam reporting the victim
+  - path: ./images/accidental-report-2.png
+    alt: Screenshot of the discord profile of a scammer impersonating discord staff stating they are a "report assistant"
+  - path: ./images/accidental-report-3.png
+    alt: Screenshot showing a fake accidental report for activities along with a customized request update email asking to contact a scammer impersonating staff

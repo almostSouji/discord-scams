@@ -1,0 +1,9 @@
+id: 01MAQR3QKESQ48DTNKA05KJKDE
+name: sextortion
+notes:
+  - Scammer pretends to be romantically or sexually interested, convinces the victim to share explicit images or join a video call and then threatens to send the recordings to friends and family unless they pay.
+  - Teenagers are a common target.
+  - Paying usually leads to further demands. Victims should stop responding, keep the evidence, report the account and reach out to someone they trust as well as law enforcement.
+detection:
+  - type: other
+    explanation: This scam mostly happens in direct messages. Make sure members know they can reach out to moderators without being judged.

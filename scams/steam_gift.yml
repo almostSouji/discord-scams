@@ -1,0 +1,30 @@
+id: 01K04CCVPRJAD3FKKW1N734KTE
+name: steam gift
+examples:
+  - 50$ steam - [steamcommunity.com/gift/activation=TQZtfYnLuA](https://1url.cz/@TQZtfYnLuA) @everyone
+  - 🎁 STEAM GIVES THE GIFT - [steamcommunity.com/id=7349190725](https://u.to/PJFOIg) @everyone
+  - Steam gift 50$ - [steamcommunity.com/gift-card/pay/50](https://ln.run/FVjnhtEqPi )
+  - 'Free DISCORD nitro from STEAM link: https://clck.ru/qE7oR'
+  - |-
+    Gabe Newell here
+    Hello fellow members of this awesome community, I am Gaben aka Gabe Newell the CEO of steam. I would like to gift you all stea3mcomunity.cc/tradeoffer/new/?partner=1845962914731&token=aE4KwS8 thank you.
+
+    -Sincerely,
+    Gabe Newell
+  - |-
+    steamcommunivty.com/gift-card/
+    staemcommun1ty.com/
+    steamticket-gift.com/
+    streamconmnumnlty.com/
+    seamcoommnunlty.com/
+notes:
+  - A message promising Steam credit for logging in through a link. The link leads to a fake Steam login, which results in Steam account takeover.
+  - The look-alike domains are usually hidden behind a link shortener (u.to, e.vg, etc.).
+  - In some variants, the scammers claim to be or to speak for Gabe Newell, the co-founder of Steam's developer Valve.
+detection:
+  - type: regex
+    pattern: \[.*steamcommunity.com.*\]\(.*\)
+    explanation: There is no legitimate reason to use steamcommunity.com as the displayed text `[]` of a masked link instead of as its target `()`.
+  - type: regex
+    pattern: ([0-9oO]{2}[\$€] gift)|(gift [0-9oO]{2,}[\$€])
+    explanation: Catches variants without masked links by looking for the gift value, which is almost always 50$. Scammers have started to replace digits with look-alike characters.

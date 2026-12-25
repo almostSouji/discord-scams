@@ -8,21 +8,21 @@ examples:
   - omg join girl in cam discord.gg/SFrPyYWVPQ
   - Check my bio 😁
 notes:
-  - Invite to a NSFW community. The linked server has a fake verification flow including a visual clone of a reputable app which will lead to discord account takeover if followed.
-  - Some of these servers have vanity links.
-  - Almost all aggressively advertised NSFW servers will lead to a similar scam.
+  - An invite to an NSFW server with a fake verification process that imitates a reputable app. Completing it leads to Discord account takeover.
+  - Some of these servers have vanity invites.
+  - Almost all aggressively advertised NSFW servers lead to a similar scam.
 images:
   - path: ./images/nsfw-1.png
-    alt: screenshot of an example of a NSFW scam server with a fake vericiation flow and fake captcha bot
+    alt: screenshot of an NSFW scam server with a fake verification flow and fake captcha bot
   - path: ./images/nsfw-2.png
-    alt: screenshot of a fake captcha bot dashboard with a faked verification flow resulting in account takeover
+    alt: screenshot of a fake captcha bot dashboard with a fake verification flow that leads to account takeover
 detection:
   - type: regex
     pattern: (\.gg|invite)/(.|\n)*(nude|cp|xx|nitro|leak|sex|porn|hot|job|slut|nsfw|teen|babe|cock|tiktok|girl|onlyfans|@everyone|@here|woman|women).*
-    explanation: Sometimes the invite comes before...
+    explanation: Matches messages where the invite comes before the advertisement.
   - type: regex
     pattern: (nude|cp|xx|nitro|leak|sex|porn|hot|job|slut|nsfw|teen|babe|cock|tiktok|girl|onlyfans|@everyone|@here|woman|women)(.|\n)*(\.gg|invite)/
-    explanation: ...sometimes after the rest of the message. If there are too many false positives, consider adapting the terms.
+    explanation: Matches messages where the invite comes after the advertisement. If there are too many false positives, adapt the terms in both patterns.
   - type: automod
     pattern: check my bio, girl in cam, shes on cam, sexcam
-    explanation: invites may be advertised via the user's bio
+    explanation: Matches messages that point to an invite in the user's bio.

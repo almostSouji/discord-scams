@@ -1,0 +1,12 @@
+id: 01MAQR3Q7P75GH929E4KJS6CAZ
+name: art commissions
+notes:
+  - Fake artists advertise commissions, often with a sob story about urgently needing money. The art shown is usually stolen or AI generated and the victim is ghosted or receives low quality work after paying.
+  - Payment is often requested in ways that can not be charged back (for example PayPal Friends & Family).
+  - May start as a friendly direct message asking about favourite characters or offering to draw the victim's profile picture.
+detection:
+  - type: regex
+    pattern: commissions? (?:are |is )?(?:now |currently )?open
+    explanation: Legitimate artists use the same phrase. Consider limiting advertisements to a dedicated channel and only using this pattern elsewhere.
+  - type: other
+    explanation: Reverse image search the posted samples to find the original artist.

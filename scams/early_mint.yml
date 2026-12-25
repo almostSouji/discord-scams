@@ -7,7 +7,7 @@ examples:
     We have formally decided as a team to allow individual to mint today (<url>)🚀🎊 @everyone @here Instead of doing whitelists we decides to give people who are online during this time the ability to mint 🎁
   - https://openseasvxe.vercel.app
 notes:
-  - A message enticing victims to follow a link to a fake crypto exchange. Following the displayed instructions results in the used wallet being drained.
+  - A message claiming that an NFT mint has opened early. The link leads to a fake NFT marketplace, and following its instructions drains the connected wallet.
   - 'Common target: OpenSea'
 images:
   - path: ./images/early-mint-1.png
@@ -15,4 +15,4 @@ images:
 detection:
   - type: automod-profile
     pattern: '*announcement*'
-deprecation: It seems like this scam has been replaced by the crypto casino advertisements scam `W3D28B`.
+deprecation: This scam seems to have been replaced by the crypto giveaway scam `W3D28B`.

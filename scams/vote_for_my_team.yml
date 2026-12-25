@@ -1,0 +1,10 @@
+id: 01MAQR3QH2S9MXSF05TBY09B5W
+name: vote for my team
+notes:
+  - Victim is asked to vote for a team in an esports tournament or to upvote a skin. The linked website shows a fake Steam login, which results in a steam account takeover.
+  - The login may be a fake browser window drawn inside the website, showing a legitimate Steam address.
+  - The message often comes from the compromised account of a friend.
+detection:
+  - type: regex
+    pattern: '(?:up)?vote (?:for|on) (?:my|our)(?: \w+)? (?:team|skin)'
+    explanation: This scam is very explicit about asking for a vote. Expect false positives in communities that host tournaments or contests.

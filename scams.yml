@@ -1,3 +1,40 @@
+- id: 01K0BY134G66MZC3AWT34CQ3Y7
+  name: accidental report
+  notes:
+    - Someone claims to have accidentally reported the victim's account and tells them to contact a "staff member" to resolve it. The fake staff member then takes over the account, usually by convincing the victim to change its email address to one the scammer controls.
+    - In some variants, the scammer asks for payment to resolve the report instead.
+    - Scammers often send faked screenshots of reports, emails or staff certificates. The certificates use information from the LinkedIn profiles of real employees.
+    - Variants for Steam and other services exist, but are less common.
+  images:
+    - alt: Screenshot showing a fake report update email and the initial attacker story of allegedly accidentally spam reporting the victim
+      path: ./images/accidental-report-1.png
+    - alt: Screenshot of the discord profile of a scammer impersonating discord staff stating they are a "report assistant"
+      path: ./images/accidental-report-2.png
+    - alt: Screenshot showing a fake accidental report for activities along with a customized request update email asking to contact a scammer impersonating staff
+      path: ./images/accidental-report-3.png
+- id: 01MAQR3Q7P75GH929E4KJS6CAZ
+  name: art commissions
+  notes:
+    - Fake artists advertise commissions, often with a sob story about urgently needing money. The art shown is usually stolen or AI generated and the victim is ghosted or receives low quality work after paying.
+    - Payment is often requested in ways that can not be charged back (for example PayPal Friends & Family).
+    - May start as a friendly direct message asking about favourite characters or offering to draw the victim's profile picture.
+  detection:
+    - type: regex
+      pattern: commissions? (?:are |is )?(?:now |currently )?open
+      explanation: Legitimate artists use the same phrase. Consider limiting advertisements to a dedicated channel and only using this pattern elsewhere.
+    - type: other
+      explanation: Reverse image search the posted samples to find the original artist.
+- id: 01K0ARRPJF7HF5V4V4Y2KE1D3F
+  name: bookmarklet
+  notes:
+    - The victim is asked to drag a button or link into their bookmarks and click it while visiting Discord, Steam or another legitimate website. This runs a hidden script and usually results in account takeover.
+    - The bookmark is a [bookmarklet](<https://en.wikipedia.org/wiki/Bookmarklet>), a bookmark that contains JavaScript instead of a website address.
+    - When inspected, the link is very long and contains URL encoded code.
+  images:
+    - alt: Screenshot showing a link posted by a reputable bot through abusing its custom message feature leading to a fake verification page. Below, a scammer explains the procedure of dragging the button to the bookmark bar and activating it while visiting discord.
+      path: ./images/bookmarklet-1.png
+    - alt: The bookmarklet link (a very long, suspicious looking link with URL encoded characters).
+      path: ./images/bookmarklet-2.png
 - id: 01K04CCVPRC7VTV9XHQJ21KG0V
   name: early mint
   examples:
@@ -7,7 +44,7 @@
       We have formally decided as a team to allow individual to mint today (<url>)🚀🎊 @everyone @here Instead of doing whitelists we decides to give people who are online during this time the ability to mint 🎁
     - https://openseasvxe.vercel.app
   notes:
-    - A message enticing victims to follow a link to a fake crypto exchange. Following the displayed instructions results in the used wallet being drained.
+    - A message claiming that an NFT mint has opened early. The link leads to a fake NFT marketplace, and following its instructions drains the connected wallet.
     - "Common target: OpenSea"
   images:
     - alt: screenshot of a fake OpenSea website clone instructing the victim to connect a wallet
@@ -15,7 +52,26 @@
   detection:
     - type: automod-profile
       pattern: "*announcement*"
-  deprecation: It seems like this scam has been replaced by the crypto casino advertisements scam `W3D28B`.
+  deprecation: This scam seems to have been replaced by the crypto giveaway scam `W3D28B`.
+- id: 01MAQR3QA7BZGCFDRR4EAJ0GW7
+  name: fake art buyer
+  notes:
+    - Scammer pretends to be a client looking to commission an artist, then sends a faked payment email or fraudulent e-check. The victim is asked to pay a fee to "upgrade" their account to receive the money, or to refund an alleged overpayment.
+    - No money ever arrives. E-checks may show up as deposited at first and bounce later, after the victim has already sent the "refund".
+  detection:
+    - type: other
+      explanation: This scam mostly happens in direct messages. Advise artists to verify payments by logging in to the payment service directly instead of trusting emails or screenshots.
+- id: 01MAQR3QCMQ82QR1HCMS6FAHFK
+  name: fake verification
+  notes:
+    - The victim is asked to verify through a fake bot or website, which copies a command to their clipboard and instructs them to paste it into the Windows run dialog (Win + R) or a terminal. Executing the command installs malware. This technique is known as ClickFix.
+    - Expired or deleted invites can be taken over by scammers as vanity links, so old invites on websites and social media may lead to a scam server.
+  detection:
+    - type: regex
+      pattern: (?:win|windows|windows key) ?\+ ?r\b
+      explanation: No legitimate verification requires the run dialog. Expect false positives in tech support communities.
+    - type: other
+      explanation: Regularly check that invites to your community on websites and social media still lead to the correct server.
 - id: 01K04CCVPRATQM3TMDT4J8PB7E
   name: free macbook
   examples:
@@ -27,9 +83,8 @@
       This is strictly on a first-come, first-served basis.
       IF YOU ARE INTERESTED DM.
   notes:
-    - Message of someone claiming to give away old tech because they got a new model and want to give it to someone unable to afford their own device.
-    - Often comes with an attached image of the device in a box or ready to be shipped
-    - This will usually result in the scammer asking for up-front payment for shipping and import fees. After paying the victim is ghosted
+    - Someone claims to give away an old device for free because they got a new one. The victim is asked to pay for shipping or import fees up front and is ghosted after paying.
+    - Often includes a photo of the device in its box or ready to be shipped.
   images:
     - alt: photo of a macbook and charger in original packaging
       path: ./images/giveaway-mac-1.png
@@ -38,23 +93,65 @@
   detection:
     - type: regex
       pattern: macbook .* (?:&|\+|and|with) .* charger
-      explanation: This scam is very explicit about giving away the macbook +/&/and/with a charger.
+      explanation: MacBook variants almost always mention both the device and its charger.
     - type: automod
       pattern: "@everyone, @here"
-      explanation: Recent versions of the scam always try to mention everyone or here. Consider letting trusted members bypass this rule, if there are valid use cases for the pings in your servers.
+      explanation: Recent versions always try to mention everyone or here. If your server has valid uses for these pings, consider letting trusted members bypass this rule.
+- id: 01MAQR3QESEPYK0JJV958A6HXT
+  name: free nitro
+  notes:
+    - A message promising free Discord Nitro. The link leads to a fake login page or a QR code. Scanning the code with the Discord app and confirming logs the scammer in to the victim's account, without needing a password or two-factor code.
+    - Compromised accounts are used to spread the scam to friends and servers.
+  detection:
+    - type: regex
+      pattern: (?:free|claim|gift)\b.*\bnitro
+      explanation: Expect false positives when members talk about genuine gifts or giveaways.
+    - type: other
+      explanation: Genuine gift links use `discord.gift` or `discord.com/gifts`. Treat look-alike domains as malicious.
+- id: 01K0CBXYB0DK999W3B9BMT1W7K
+  name: freeware
+  examples:
+    - "TradingView Premium Full Free version (Windows + MacOs): https://www.reddit.com/r/---/comments/---/"
+  notes:
+    - A message offering a free version of paid software. It links to an external post (usually on Reddit) with a download and fake positive feedback. The download contains a [RAT](<https://en.wikipedia.org/wiki/Remote_desktop_software#RAT>) or info stealer.
+    - The offered software is usually related to crypto or trading.
+  images:
+    - alt: Screenshot of a reddit post offering a download for an allegedly free version of paid software
+      path: ./images/freeware-1.png
+    - alt: Screenshot of fake support and feedback comments on the reddit post, meant to make the download look legitimate
+      path: ./images/freeware-2.png
+  detection:
+    - type: automod
+      pattern: tradingview premium
+      explanation: TradingView Premium is the most common target. Unless your community is about investing, blocking this should barely affect normal conversations.
+- id: 01K0EERJADFE7P3454JD1TPDR9
+  name: help to earn
+  examples:
+    - |-
+      I'll help the first 10 people interested on how to  start earning $100k or more within a week, but you will reimburse me 10% of your profits when you receive it. Note: only interested people should send a friend request or send me a dm! ask me (HOW) via Telegram username @---
+
+      Or The telegram link in my bio
+    - "I'll help anyone interested in how to earn $30k within 3 days and hours but you will reimburse me 10% of your dividend when you collect it. Note: only interested people should send a friend request"
+    - i will help ten people trade and earn $40k but i will take ten percent from your first profit use the telegram link in my bio let begin if interested by asking how
+  notes:
+    - Scammer promises to help the victim earn a lot of money quickly in exchange for a small share of the profit. The victim is usually asked to transfer money to an account the scammer can access. The scammer then withdraws the money and ghosts the victim.
+    - Victims are usually lured into direct messages on a more anonymous service like Telegram.
+  detection:
+    - type: regex
+      pattern: earn(?:ing)? \$\d?\d0k
 - id: 01KQVW7ZF1TBAARNE97KF7S4PA
   name: whatsapp market signals
   examples:
     - Hello everyone! Our moderators have established a community that new members can join completely free of charge. We share daily stock market news and curated stock recommendations. We also provide market forecasts; if you are interested, you are welcome to join our community to receive the latest stock signals. (Once you have joined, please contact an administrator to gain free access to our VIP section.)https://chat.whatsapp.com/IahPJTfiT0MBBzfoVmLfnR
   notes:
-    - Advertising a whatsapp group for market signals
-    - Scammers may re-try sending this without the chat link, if unsucessful
+    - A message advertising a free WhatsApp group for stock tips and market signals.
+    - If the message is blocked, scammers may try again without the chat link.
   detection:
     - type: automod
       pattern: "@everyone, @here"
-      explanation: Some versions of this scam try to mention everyone and here.
+      explanation: Some versions try to mention everyone and here.
     - type: other
-      explanation: Use any trigger words in the message that aren't prone to false positives in your context.
+      explanation: Block words from the message that are unlikely to cause false positives in your community.
 - id: 01K04CCVPR7W1HMFNKJPPYFSRN
   name: nsfw servers
   examples:
@@ -65,41 +162,140 @@
     - omg join girl in cam discord.gg/SFrPyYWVPQ
     - Check my bio 😁
   notes:
-    - Invite to a NSFW community. The linked server has a fake verification flow including a visual clone of a reputable app which will lead to discord account takeover if followed.
-    - Some of these servers have vanity links.
-    - Almost all aggressively advertised NSFW servers will lead to a similar scam.
+    - An invite to an NSFW server with a fake verification process that imitates a reputable app. Completing it leads to Discord account takeover.
+    - Some of these servers have vanity invites.
+    - Almost all aggressively advertised NSFW servers lead to a similar scam.
   images:
-    - alt: screenshot of an example of a NSFW scam server with a fake vericiation flow and fake captcha bot
+    - alt: screenshot of an NSFW scam server with a fake verification flow and fake captcha bot
       path: ./images/nsfw-1.png
-    - alt: screenshot of a fake captcha bot dashboard with a faked verification flow resulting in account takeover
+    - alt: screenshot of a fake captcha bot dashboard with a fake verification flow that leads to account takeover
       path: ./images/nsfw-2.png
   detection:
     - type: regex
       pattern: (\.gg|invite)/(.|\n)*(nude|cp|xx|nitro|leak|sex|porn|hot|job|slut|nsfw|teen|babe|cock|tiktok|girl|onlyfans|@everyone|@here|woman|women).*
-      explanation: Sometimes the invite comes before...
+      explanation: Matches messages where the invite comes before the advertisement.
     - type: regex
       pattern: (nude|cp|xx|nitro|leak|sex|porn|hot|job|slut|nsfw|teen|babe|cock|tiktok|girl|onlyfans|@everyone|@here|woman|women)(.|\n)*(\.gg|invite)/
-      explanation: ...sometimes after the rest of the message. If there are too many false positives, consider adapting the terms.
+      explanation: Matches messages where the invite comes after the advertisement. If there are too many false positives, adapt the terms in both patterns.
     - type: automod
       pattern: check my bio, girl in cam, shes on cam, sexcam
-      explanation: invites may be advertised via the user's bio
+      explanation: Matches messages that point to an invite in the user's bio.
+- id: 01MAQR3QKESQ48DTNKA05KJKDE
+  name: sextortion
+  notes:
+    - Scammer pretends to be romantically or sexually interested, convinces the victim to share explicit images or join a video call and then threatens to send the recordings to friends and family unless they pay.
+    - Teenagers are a common target.
+    - Paying usually leads to further demands. Victims should stop responding, keep the evidence, report the account and reach out to someone they trust as well as law enforcement.
+  detection:
+    - type: other
+      explanation: This scam mostly happens in direct messages. Make sure members know they can reach out to moderators without being judged.
+- id: 01K04CCVPRJAD3FKKW1N734KTE
+  name: steam gift
+  examples:
+    - 50$ steam - [steamcommunity.com/gift/activation=TQZtfYnLuA](https://1url.cz/@TQZtfYnLuA) @everyone
+    - 🎁 STEAM GIVES THE GIFT - [steamcommunity.com/id=7349190725](https://u.to/PJFOIg) @everyone
+    - Steam gift 50$ - [steamcommunity.com/gift-card/pay/50](https://ln.run/FVjnhtEqPi )
+    - "Free DISCORD nitro from STEAM link: https://clck.ru/qE7oR"
+    - |-
+      Gabe Newell here
+      Hello fellow members of this awesome community, I am Gaben aka Gabe Newell the CEO of steam. I would like to gift you all stea3mcomunity.cc/tradeoffer/new/?partner=1845962914731&token=aE4KwS8 thank you.
+
+      -Sincerely,
+      Gabe Newell
+    - |-
+      steamcommunivty.com/gift-card/
+      staemcommun1ty.com/
+      steamticket-gift.com/
+      streamconmnumnlty.com/
+      seamcoommnunlty.com/
+  notes:
+    - A message promising Steam credit for logging in through a link. The link leads to a fake Steam login, which results in Steam account takeover.
+    - The look-alike domains are usually hidden behind a link shortener (u.to, e.vg, etc.).
+    - In some variants, the scammers claim to be or to speak for Gabe Newell, the co-founder of Steam's developer Valve.
+  detection:
+    - type: regex
+      pattern: \[.*steamcommunity.com.*\]\(.*\)
+      explanation: There is no legitimate reason to use steamcommunity.com as the displayed text `[]` of a masked link instead of as its target `()`.
+    - type: regex
+      pattern: ([0-9oO]{2}[\$€] gift)|(gift [0-9oO]{2,}[\$€])
+      explanation: Catches variants without masked links by looking for the gift value, which is almost always 50$. Scammers have started to replace digits with look-alike characters.
 - id: 01K04CCVPRFS5WVTAJPVXBA6MD
   name: support server
   examples:
     - ASK here Please 0P£N-A-TlCk£T\n\n> ><ht\n> tp\n> s\n> :////\\\\@@di\n> sco\n> rd.\n> gg/znEMJZZGN4>>
   notes:
-    - The advertised server usually features a support ticket bot and can be used for different followup scams (like crypto wallet draining, demanding payment, threats and account takeovers)
-    - ~~Link using html encoding which parses to an invite in the viewing client.~~
-    - While Discord keeps updating the parser to prevent these, scammers continuously find new combinations.
+    - A message telling users to open a support ticket in another server. That server usually has a ticket bot and is used for follow-up scams like draining crypto wallets, demanding payment, threats and account takeover.
+    - The invite is obfuscated to bypass filters, but still works in the Discord client. Early versions used URL encoding, which Discord no longer resolves.
+    - Discord keeps updating its parser to prevent this, but scammers continuously find new combinations.
   detection:
     - type: automod
       pattern: "*//\\\\*"
+- id: 01MAQR3Q5720DZTN9AT4GHB9QE
+  name: try my game
+  notes:
+    - Victim is asked to try or playtest a game the sender (or a friend of theirs) allegedly made. The download contains an info stealer, which usually results in account takeover and stolen credentials or crypto wallets.
+    - The message often comes from the compromised account of a friend or community member, which makes it look trustworthy.
+    - Downloads may be password protected archives or hosted on convincing game websites.
+  detection:
+    - type: regex
+      pattern: (?:try|test|play|playtest)(?:ing)? (?:out )?(?:(?:my|our) (?:\w+ )?game|(?:a|the|this) (?:\w+ )?game (?:i|we|my friend) (?:made|developed|created))
+      explanation: Most of these messages happen in direct messages, but some are posted in servers. Expect false positives in game development communities.
+- id: 01K04CCVPRWB6NKGKY7GGPJ42Q
+  name: upwork proxy
+  examples:
+    - |-
+      Hi, I'm looking for a reliable person with a verified freelance platform account (Upwork, Freelancer.) who can act as the client-facing side of a small business.
+
+      💼 I handle all the work (writing/design/coding/AI/prompt engineering — details on request)
+
+      ✅ You:
+      Have a verified freelance account or online payment profile
+      Can communicate with clients or accept payments
+      Are reliable and open to a fair, ongoing deal
+
+      💰 I offer:
+      You keep 10–15% of every project/payment
+      Everything documented clearly
+      Starting small with a test project (low risk)
+
+      🔐 This is legal freelance work — no shady stuff.
+      🧠 Long-term potential if it works well.
+
+      DM me if you’re interested or want to know more.
+
+      ⭐⭐⭐⭐⭐
+    - |-
+      Hello, @​everyone
+      I hope you're doing well.
+      Im a full-stack developer with 7+ years exp.
+      My main stack are PHP (Laravel), ASP.NET, .NET, C#, React, AngularJS, Android.
+      Im looking for someone to assist me long-term.
+      I need pc(or vm) and acc(upwork & freelancer) that be able to share.
+      If join, I'll offer 10 ~ 15% of my income or fixed profit monthly
+      Profit depends on your local.
+      But only American(US, canada, mexico, argentina, brazil, colombia,...) or European and able to verify.
+      and then 22+ years old, male.
+      not upfront,most of the upfront are scam.
+    - I am looking for someone to lend my Upwork freelance account in the US, South America and Europe. I am looking for someone to work with me long term. I will pay 10-20% of my income to anyone who wants to work with me. If you have a good knowledge of the program and are fluent in English, I will give you an additional 10% bonus. please send me DM.
+  notes:
+    - Someone offers a share of their income for access to the victim's verified freelance account (like Upwork), usually from the US or EU. The account is then used to commit fraud in the victim's name.
+    - This can cause major legal trouble for the victim. Never share accounts for Upwork or similar platforms.
+- id: 01MAQR3QH2S9MXSF05TBY09B5W
+  name: vote for my team
+  notes:
+    - Victim is asked to vote for a team in an esports tournament or to upvote a skin. The linked website shows a fake Steam login, which results in a steam account takeover.
+    - The login may be a fake browser window drawn inside the website, showing a legitimate Steam address.
+    - The message often comes from the compromised account of a friend.
+  detection:
+    - type: regex
+      pattern: "(?:up)?vote (?:for|on) (?:my|our)(?: \\w+)? (?:team|skin)"
+      explanation: This scam is very explicit about asking for a vote. Expect false positives in communities that host tournaments or contests.
 - id: 01K04CCVPRA719P170YZW3D28B
   name: crypto giveaway
   notes:
-    - A message (often just with images) showing faked news articles about crypto casino giveaways, early mints or similar as well as faked proof of receiving credit in a crypto wallet.
-    - Variants with different stories and influencers as well as different looks for the fake casino exist.
-    - New variants with `@everyone` pings and/or just the phrase `bro` exist. Image names are now somehwat random.
+    - A message, often consisting only of images, that promotes a fake crypto casino giveaway, early mint or similar. The images show faked news articles or celebrity posts and faked proof of a payout to a crypto wallet.
+    - The story, the influencer and the look of the fake casino differ between variants.
+    - Newer variants ping `@everyone` and/or only contain the word `bro`. Image names are now somewhat random.
   images:
     - alt: picture of a screen showing a faked twitter post by alleged mr beast (youtuber) about launching their own crypto casino giving away a large amount of money to everyone registering
       path: ./images/crypto-casino-1.jpg
@@ -113,7 +309,7 @@
     - type: other
       explanation: "Optical Character Recognition: `cryptocurrency casino`, `reward received`, `receive usdt`"
     - type: other
-      explanation: Consider using perceptual hashing approaches. The images are not identical but very similar.
+      explanation: Consider perceptual hashing, as the images are very similar but not identical.
     - type: regex
       pattern: (?:(?:\d{1,3}|image|untitled)\.(?:jpg|png|jpeg|webp|gif)[\s\S]*){3,}
-      explanation: A variant of the scam uses the discord CDN to host the images. Some variations attach a random string to the message to bypass content duplicate detection.
+      explanation: Some variants link to images hosted on the Discord CDN. A random string may be added to the message to bypass duplicate detection.
